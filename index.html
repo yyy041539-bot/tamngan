@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ตามงานของมิกกะ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&display=swap">
+<style>
+/* Direction (unslop by Damir Sokolovsky @heydamir, CC BY 4.0)
+   Product   สมุดจดงานของนักเรียน ม.5 ที่ทำช่องไปด้วย เปิดคืนละครั้งดูว่าคืนนี้ต้องทำอะไร
+   Character ตรง เร็ว กวนนิดๆ
+   World     สมุดการบ้านในกระเป๋านักเรียน กระดาษ หมึก ปากกาเน้นข้อความสีเหลือง
+   Moments   ตัวเลขใหญ่ "คืนนี้มีกี่งาน" ขีดด้วยปากกาเน้น · รูปกระดาน/ใบงานที่ถ่ายมา
+   Signature เส้นปากกาเน้นสีเหลือง ใช้กับสิ่งที่ต้องทำคืนนี้เท่านั้น */
+:root{
+  --bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;--ink:#1f1b16;--sec:#5e554a;--mut:#7b7266;
+  --line:rgba(31,27,22,.08);--line2:rgba(31,27,22,.14);--red:#c8312b;
+  --y:#FFD400;--hl:#FFD400;--on:#1f1b16;--onT:#fdfbf7;
+  --sch:#3b6ea5;--ch:#c8573b;--rt:#4f8a5b;
+  --ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#161513;--card:#1c1a18;--raised:#262421;--ink:#efe9de;--sec:#aaa398;--mut:#8a847a;
+  --line:rgba(239,233,222,.08);--line2:rgba(239,233,222,.14);--red:#e5484d;
+  --hl:rgba(255,212,0,.38);--on:#efe9de;--onT:#161513;--sch:#6f9fd6;--ch:#e07a5f;--rt:#7fb38a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#161513;--card:#1c1a18;--raised:#262421;--ink:#efe9de;--sec:#aaa398;--mut:#8a847a;--line:rgba(239,233,222,.08);--line2:rgba(239,233,222,.14);--red:#e5484d;--hl:rgba(255,212,0,.38);--on:#efe9de;--onT:#161513;--sch:#6f9fd6;--ch:#e07a5f;--rt:#7fb38a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 'Kanit','Leelawadee UI',system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.s{width:16px;height:16px}
+.wrap{max-width:600px;margin:auto;padding:0 16px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ปากกาเน้นข้อความ */
+.hl{position:relative;z-index:0;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:-3px;right:-3px;bottom:.1em;height:.45em;background:var(--hl);border-radius:2px 6px 3px 8px;transform:rotate(-1.2deg);z-index:-1}
+
+/* แถบบน */
+.top{display:flex;align-items:center;gap:8px;height:56px;padding-top:env(safe-area-inset-top);box-sizing:content-box}
+.top img{width:28px;height:28px;border-radius:8px}
+.top b{font-weight:500;font-size:16px}
+#net{margin-left:auto;font-size:12px;color:var(--mut)}
+
+/* หน้าคืนนี้ */
+.hero{padding:8px 0 24px}
+.hero .d{font-size:13px;color:var(--mut)}
+.hero .big{display:flex;align-items:baseline;gap:12px;margin-top:4px}
+.hero .big b{font-size:56px;line-height:1.05;font-weight:500;letter-spacing:-.02em}
+.hero .big>span{font-size:17px;color:var(--sec)}
+.hero .sub{font-size:14px;color:var(--sec);margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.facts div{padding:12px 0;overflow:hidden}
+.facts div+div{padding-left:12px;border-left:1px solid var(--line)}
+.facts small{display:block;font-size:12px;color:var(--mut);line-height:16px}
+.facts b{display:block;font-size:17px;font-weight:500;line-height:24px;white-space:nowrap}
+.facts i{display:block;font-style:normal;font-size:12px;color:var(--mut);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facts .late{color:var(--red)}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--raised);border-radius:10px;padding:2px;margin-bottom:8px}
+.seg button{height:36px;border-radius:8px;font-size:14px;color:var(--sec);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:14px;color:var(--sec);display:flex;gap:12px;align-items:center}
+.note b{color:var(--ink);font-weight:500}
+.note .btn{margin-left:auto;flex:none}
+
+h2{font-size:13px;font-weight:500;color:var(--mut);margin:24px 0 8px;display:flex;gap:8px;align-items:baseline}
+h2 .n{font-size:12px}
+h2.late{color:var(--red)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.task{display:flex;align-items:center;min-height:60px;padding:4px 12px 4px 4px}
+.task+.task{border-top:1px solid var(--line)}
+.chk{width:44px;height:52px;display:grid;place-items:center;flex:none}
+.chk span{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;color:var(--onT);transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.chk:active span{transform:scale(.94)}
+.done .chk span{background:var(--on);border-color:var(--on)}
+.body{flex:1;text-align:left;padding:8px 8px 8px 0;min-height:52px}
+.body .t{display:block;font-size:15px;line-height:22px;word-break:break-word}
+.done .body .t{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line2)}
+.meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);line-height:20px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sch);flex:none}
+.dot.ch{background:var(--ch)}.dot.rt{background:var(--rt)}
+.star{color:var(--ink)}
+.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;margin-right:12px;background:var(--raised)}
+.due{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
+.due.late{color:var(--red);font-weight:500}
+.due.now{color:var(--ink);font-weight:500}
+.due.soon{color:var(--sec)}
+.empty{color:var(--mut);font-size:14px;padding:16px}
+
+.welcome{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:8px}
+.welcome h3{font-size:17px;font-weight:500;margin-bottom:12px}
+.welcome ol{padding-left:20px;color:var(--sec);font-size:14px;display:grid;gap:8px;margin-bottom:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:10px;background:var(--on);color:var(--onT);font-weight:500;font-size:15px;transition:opacity .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.sm{height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.btn.del{background:none;color:var(--red);border:1px solid var(--line2)}
+.btn.del.arm{background:var(--red);color:#fff;border-color:var(--red)}
+.btn[disabled]{opacity:.5}
+
+/* หัวหน้าอื่นๆ */
+.ph1{display:flex;align-items:center;gap:8px;margin:8px 0 4px}
+.ph1 h1{font-size:28px;font-weight:500;line-height:1.2}
+.ph1 .navs{margin-left:auto;display:flex;gap:4px}
+.ph1 .navs button{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--sec)}
+.cap{font-size:14px;color:var(--sec);margin-bottom:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:8px}
+.day h3{font-size:15px;font-weight:500;display:flex;justify-content:space-between;margin-bottom:4px}
+.day h3 small{font-size:12px;color:var(--mut);font-weight:400}
+.mini{display:flex;gap:8px;align-items:center;width:100%;text-align:left;min-height:40px;font-size:14px;border-top:1px solid var(--line)}
+.mini.done{color:var(--mut);text-decoration:line-through}
+.mini svg{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:8px}
+.card h3{font-size:15px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .meta{margin-top:4px}
+.card ul{list-style:none;margin-top:8px;font-size:14px}
+.card li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px;margin-top:12px}
+.row input{flex:1;height:44px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:0 12px;font-size:16px}
+.sect{font-size:17px;font-weight:500;margin:32px 0 8px}
+
+/* แถบล่าง + ปุ่มเพิ่ม */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--mut);transition:color .15s var(--ease)}
+nav button.on{color:var(--ink);font-weight:500}
+.fab{position:fixed;right:max(16px,calc(50% - 284px));bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:16px;background:var(--y);color:#1f1b16;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.1);z-index:6;transition:transform .15s var(--ease)}
+.fab svg.i{width:24px;height:24px;stroke-width:2}
+.fab:active{transform:scale(.96)}
+
+/* แผ่นฟอร์ม */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden],.viewer[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:600px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));animation:up .32s var(--ease)}
+.panel::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 12px}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.panel h2{font-size:20px;color:var(--ink);margin:0 0 16px}
+.lbl{font-size:13px;color:var(--mut);margin:16px 0 8px}
+.panel input[type=text],.panel input[type=date],.panel select,.panel textarea{width:100%;height:44px;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:0 12px;font-size:16px}
+.panel textarea{height:auto;min-height:80px;padding:12px;resize:vertical}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{height:36px;padding:0 12px;border-radius:8px;background:var(--card);border:1px solid var(--line2);font-size:14px;color:var(--sec);display:inline-flex;align-items:center;gap:6px}
+.opt.on{background:var(--on);border-color:var(--on);color:var(--onT)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--raised);border-radius:10px;padding:2px}
+.seg2 button{height:40px;border-radius:8px;font-size:15px;color:var(--sec);display:flex;align-items:center;justify-content:center;gap:8px}
+.seg2 button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--raised)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .open{position:absolute;inset:0}
+.ph .x{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.ph .up{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.addph{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.addph label{height:48px;border:1px dashed var(--line2);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--sec);cursor:pointer;background:var(--card)}
+.addph input{display:none}
+.toggle{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--sec);min-height:44px}
+.toggle input{width:20px;height:20px;accent-color:#1f1b16}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.acts.one{grid-template-columns:1fr}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days button{height:44px;border-radius:8px;border:1px solid var(--line2);background:var(--card);font-size:14px;color:var(--sec)}
+.days button.on{background:var(--on);border-color:var(--on);color:var(--onT)}
+.viewer{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}
+.viewer img{flex:1;min-height:0;width:100%;object-fit:contain}
+.viewer .vb{display:flex;justify-content:space-between;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));color:#fff;font-size:14px}
+.viewer .vb button{width:48px;height:44px;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:calc(148px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:var(--on);color:var(--onT);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none;z-index:30;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#err{display:none;margin:16px;padding:12px 16px;border-radius:10px;background:var(--red);color:#fff;font-size:14px;word-break:break-word}
+</style></head><body>
+<div id="err"></div>
+<script>addEventListener("error",e=>{const b=document.getElementById("err");b.style.display="block";b.textContent="แอปมีปัญหา แคปหน้าจอนี้ส่งให้ Claude: "+(e.message||e)+" @"+(e.lineno||"")});</script>
+
+<header class="wrap top"><img src="icon-192.png" alt=""><b>ตามงานของมิกกะ</b><span id="net"></span></header>
+
+<main class="wrap">
+  <section id="vHome">
+    <div class="hero">
+      <p class="d" id="today"></p>
+      <div class="big"><b class="num"><span class="hl" id="hNum">0</span></b><span>งานต้องทำคืนนี้</span></div>
+      <p class="sub" id="hSub"></p>
+    </div>
+    <div class="facts">
+      <div><small>ค้างทั้งหมด</small><b class="num" id="fOpen">0</b><i id="fOpenI"></i></div>
+      <div><small id="fCdL">นับถอยหลัง</small><b class="num" id="fCd">-</b><i id="fCdI"></i></div>
+      <div><small>ทำติดกัน</small><b class="num" id="fStk">0 วัน</b><i id="fStkI"></i></div>
+    </div>
+    <div class="seg" id="flt"><button data-f="all" class="on">ทั้งหมด</button><button data-f="sch">โรงเรียน</button><button data-f="ch">งานช่อง</button></div>
+    <div id="home"></div>
+  </section>
+  <section id="vWeek" hidden>
+    <div class="ph1"><h1>สัปดาห์</h1><div class="navs"><button data-w="-1" aria-label="สัปดาห์ก่อน" data-ic="left"></button><button data-w="0" aria-label="สัปดาห์นี้" data-ic="cal"></button><button data-w="1" aria-label="สัปดาห์หน้า" data-ic="right"></button></div></div>
+    <p class="cap num" id="wLbl"></p>
+    <div id="week"></div>
+  </section>
+  <section id="vRout" hidden>
+    <div class="ph1"><h1>รูทีน</h1></div>
+    <p class="cap">งานที่ทำซ้ำทุกสัปดาห์ ตั้งครั้งเดียว ขึ้นเองในวันที่เลือก</p>
+    <div id="rout"></div>
+    <button class="btn sec" id="addR" style="width:100%;margin-top:8px"><span data-ic="plus"></span>เพิ่มรูทีน</button>
+  </section>
+  <section id="vSub" hidden>
+    <div class="ph1"><h1>วิชา</h1></div>
+    <p class="cap">งานค้างแยกตามวิชา ลบวิชาได้เมื่อไม่มีงานค้าง</p>
+    <div id="subs"></div>
+    <div class="row"><input id="subIn" type="text" placeholder="เพิ่มวิชา เช่น คอมพิวเตอร์"><button class="btn" id="subAdd">เพิ่ม</button></div>
+    <p class="sect">สำรองข้อมูล</p>
+    <div class="card">
+      <p style="font-size:14px;color:var(--sec)">งานและรูปทั้งหมดอยู่ในมือถือเครื่องนี้ สำรองอาทิตย์ละครั้ง แล้วส่งไฟล์เข้า LINE ตัวเองหรือ Google Drive ถ้าเปลี่ยนเครื่องก็กู้คืนจากไฟล์นี้</p>
+      <p class="meta num" id="bkInfo" style="margin:8px 0 12px"></p>
+      <div class="acts" style="margin-top:0"><button class="btn" id="bkBtn"><span data-ic="down"></span>สำรองตอนนี้</button><label class="btn sec" style="cursor:pointer"><span data-ic="up"></span>กู้คืน<input type="file" id="rsFile" accept=".txt,.json,text/plain,application/json" hidden></label></div>
+      <p id="rsInfo" style="font-size:14px;margin-top:12px;color:var(--sec)"></p>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab" aria-label="เพิ่มงาน" data-ic="plus"></button>
+<nav><div class="wrap">
+  <button class="on" data-v="Home"><span data-ic="moon"></span>คืนนี้</button>
+  <button data-v="Week"><span data-ic="cal"></span>สัปดาห์</button>
+  <button data-v="Rout"><span data-ic="repeat"></span>รูทีน</button>
+  <button data-v="Sub"><span data-ic="book"></span>วิชา</button>
+</div></nav>
+
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel"></div></div>
+<div class="viewer" id="viewer" hidden><img id="vImg" alt=""><div class="vb"><button id="vPrev" aria-label="รูปก่อน" data-ic="left"></button><span id="vNum" class="num"></span><button id="vNext" aria-label="รูปถัดไป" data-ic="right"></button><button id="vClose" aria-label="ปิด" data-ic="x"></button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+// ไอคอนเส้น (ดัดแปลงจาก lucide, ISC) ฝังไว้ในแอป ใช้ได้ไม่ต้องมีเน็ต
+const IC={
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+ cal:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',
+ cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+ img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+ star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
+ down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+ up:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+ note:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M16 13H8M16 17H8"/>',
+ trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'
+};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(el=>{el.insertAdjacentHTML('afterbegin',ic(el.dataset.ic))});
+
+const DEF_SUBS=['คณิตศาสตร์','ฟิสิกส์','เคมี','ชีววิทยา','ภาษาอังกฤษ','ภาษาไทย','สังคมศึกษา','อื่นๆ'];
+const TYPES={hw:'การบ้าน',rep:'รายงาน/ชิ้นงาน',grp:'งานกลุ่ม',lab:'แลป',exam:'สอบ/เก็บคะแนน',etc:'อื่นๆ'};
+const CATS={yt:'YouTube เงินแสน',tt:'TikTok',bl:'Blender',etc:'อื่นๆ'};
+const DOW=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const DOWF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const TODAY=()=>ds(new Date());
+const diff=s=>Math.round((pd(s)-pd(TODAY()))/864e5);
+const nice=s=>{const d=pd(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+// ---------- ที่เก็บในเครื่อง (IndexedDB) ----------
+const idb=new Promise((res,rej)=>{const r=indexedDB.open('tamngan',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('kv');d.createObjectStore('ph')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+function tx(st,mode,fn){return idb.then(d=>new Promise((res,rej)=>{const t=d.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+const kvGet=k=>tx('kv','readonly',s=>s.get(k));
+const kvSet=(k,v)=>tx('kv','readwrite',s=>s.put(v,k));
+const phSet=(k,v)=>tx('ph','readwrite',s=>s.put(v,k));
+const URLS={};
+const phDel=k=>{if(URLS[k]){URL.revokeObjectURL(URLS[k]);delete URLS[k]}return tx('ph','readwrite',s=>s.delete(k))};
+const phSrc=p=>URLS[p.pid]||'';
+
+let T={};
+let C={subjects:DEF_SUBS.slice(),routines:[],rdone:{},best:0,lastBackup:''};
+let filt='all',wOff=0;
+
+let saving=Promise.resolve();
+function persist(){const t=JSON.parse(JSON.stringify(T)),c=JSON.parse(JSON.stringify(C));saving=saving.then(()=>Promise.all([kvSet('T',t),kvSet('C',c)])).catch(()=>toast('บันทึกไม่สำเร็จ พื้นที่มือถืออาจเต็ม'))}
+function putTask(t){T[t.id]=t;persist();render()}
+function rmTask(id){delete T[id];persist();render()}
+function putCfg(){persist();render()}
+function applyCfg(d){d=d||{};C={subjects:Array.isArray(d.subjects)&&d.subjects.length?d.subjects:DEF_SUBS.slice(),routines:Array.isArray(d.routines)?d.routines:[],rdone:d.rdone&&typeof d.rdone==='object'?d.rdone:{},best:+d.best||0,lastBackup:d.lastBackup||''}}
+
+// ---------- คำนวณ ----------
+const open=()=>Object.values(T).filter(t=>!t.done);
+const grpOk=t=>filt==='all'||t.grp===filt;
+const rOn=(r,d)=>r.days.includes(pd(d).getDay())&&(!r.until||d<=r.until)&&(!r.from||d>=r.from);
+const rDone=(r,d)=>(C.rdone[d]||[]).includes(r.id);
+function activeDays(){const s=new Set();Object.values(T).forEach(t=>{if(t.done&&t.doneAt)s.add(t.doneAt)});Object.entries(C.rdone).forEach(([d,a])=>{if(a&&a.length)s.add(d)});return s}
+function streak(){const s=activeDays();let d=TODAY(),n=0;if(!s.has(d))d=add(d,-1);while(s.has(d)){n++;d=add(d,-1)}return n}
+const byDue=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.grp==='sch'?-1:1)-(b.grp==='sch'?-1:1);
+const label=t=>t.grp==='sch'?esc(t.sub)+' · '+(TYPES[t.type]||''):(CATS[t.cat]||'');
+function dueTag(t){
+  if(!t.date)return'<span class="due">ไม่รู้วันส่ง</span>';
+  if(t.done)return'<span class="due num">'+nice(t.date)+'</span>';
+  const n=diff(t.date);
+  if(n<0)return'<span class="due late num">เลย '+(-n)+' วัน</span>';
+  if(n===0)return'<span class="due now"><span class="hl">วันนี้</span></span>';
+  if(n===1)return'<span class="due now"><span class="hl">พรุ่งนี้</span></span>';
+  if(n<=3)return'<span class="due soon num">อีก '+n+' วัน</span>';
+  return'<span class="due num">'+nice(t.date)+'</span>';
+}
+const tonight=()=>{const t=TODAY(),o=open();return {late:o.filter(x=>x.date&&diff(x.date)<0),now:o.filter(x=>x.date&&diff(x.date)>=0&&diff(x.date)<=1),rLeft:C.routines.filter(r=>rOn(r,t)&&!rDone(r,t))}};
+
+// ---------- วาดหน้าจอ ----------
+function row(t){
+  const ph=(t.photos||[]).map(phSrc).filter(Boolean);
+  return `<div class="task${t.done?' done':''}">
+   <button class="chk" data-done="${t.id}" aria-label="ติ๊กว่าเสร็จ"><span>${t.done?ic('check','s'):''}</span></button>
+   <button class="body" data-edit="${t.id}"><span class="t">${esc(t.title)}</span><span class="meta"><i class="dot ${t.grp}"></i>${label(t)}${t.star?ic('star','s star'):''}${ph.length?ic('cam','s')+'<span class="num">'+ph.length+'</span>':''}${t.note?ic('note','s'):''}</span></button>
+   ${ph.length?`<img class="thumb" data-thumb="${t.id}" src="${ph[0]}" alt="">`:''}${dueTag(t)}</div>`;
+}
+function rRow(r,d){const dn=rDone(r,d);return `<div class="task${dn?' done':''}"><button class="chk" data-rd="${r.id}" data-day="${d}" aria-label="ติ๊กรูทีน"><span>${dn?ic('check','s'):''}</span></button><button class="body" data-redit="${r.id}"><span class="t">${esc(r.title)}</span><span class="meta"><i class="dot rt"></i>รูทีน · ${r.grp==='sch'?'โรงเรียน':(CATS[r.cat]||'')}</span></button></div>`}
+const sec=(title,html,n,cls='')=>n?`<h2 class="${cls}">${title}<span class="n num">${n}</span></h2><div class="list">${html}</div>`:'';
+
+function renderHero(){
+  const d=new Date();$('#today').textContent='วัน'+DOWF[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]+' '+(d.getFullYear()+543);
+  const {late,now,rLeft}=tonight(),n=late.length+now.length+rLeft.length;
+  $('#hNum').textContent=n;
+  const sch=late.concat(now).filter(x=>x.grp==='sch').length,wd=d.getDay();
+  let s=[];if(late.length)s.push('เลยกำหนด '+late.length);if(now.length)s.push('ส่งวันนี้–พรุ่งนี้ '+now.length);if(rLeft.length)s.push('รูทีน '+rLeft.length);
+  let tip=sch?'ทำงานโรงเรียนก่อน แล้วค่อยทำงานช่อง':n?'วันนี้ไม่มีงานโรงเรียนด่วน ลุยงานช่องได้':(wd===0||wd===6?'ว่าง วันหยุดเหมาะกับถ่ายคลิป':'ว่าง พักได้ หรือหยิบงานล่วงหน้ามาทำ');
+  $('#hSub').textContent=(s.length?s.join(' · ')+' — ':'')+tip;
+  const o=open(),lt=o.filter(t=>t.date&&diff(t.date)<0).length;
+  $('#fOpen').textContent=o.length;$('#fOpenI').textContent=lt?'เลยกำหนด '+lt:'ไม่มีเลยกำหนด';$('#fOpenI').className=lt?'late':'';
+  const cd=o.filter(t=>(t.star||t.type==='exam')&&t.date&&diff(t.date)>=0).sort(byDue)[0];
+  if(cd){const k=diff(cd.date);$('#fCd').textContent=k?k+' วัน':'วันนี้';$('#fCdI').textContent=cd.title}else{$('#fCd').textContent='–';$('#fCdI').textContent='ติดดาวงานสำคัญ'}
+  const st=streak();if(st>C.best){C.best=st;persist()}
+  $('#fStk').textContent=st+' วัน';$('#fStkI').textContent='สูงสุด '+C.best+' วัน';
+}
+const backupAge=()=>C.lastBackup?-diff(C.lastBackup):999;
+function renderHome(){
+  document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
+  const t=TODAY(),o=open().filter(grpOk);
+  const late=o.filter(x=>x.date&&diff(x.date)<0).sort(byDue);
+  const now=o.filter(x=>x.date&&diff(x.date)>=0&&diff(x.date)<=1).sort(byDue);
+  const wk=o.filter(x=>x.date&&diff(x.date)>=2&&diff(x.date)<=7).sort(byDue);
+  const far=o.filter(x=>x.date&&diff(x.date)>7).sort(byDue);
+  const none=o.filter(x=>!x.date).sort(byDue);
+  const rts=C.routines.filter(r=>rOn(r,t)&&(filt==='all'||r.grp===filt));
+  const done=Object.values(T).filter(x=>x.done&&x.doneAt&&diff(x.doneAt)>=-1&&grpOk(x)).sort((a,b)=>b.doneAt.localeCompare(a.doneAt));
+  if(!Object.keys(T).length&&!C.routines.length){
+    $('#home').innerHTML=`<div class="welcome"><h3>เริ่มใช้</h3><ol><li>กดปุ่มเหลืองมุมขวาล่าง จดงานโรงเรียนหรืองานช่อง ถ่ายรูปกระดานหรือใบงานแนบไว้ได้</li><li>เปิดดูทุกคืน งานที่ต้องส่งเร็วสุดขึ้นก่อน งานโรงเรียนมาก่อนงานช่อง</li><li>ทำเสร็จแล้วติ๊ก ทำทุกวันตัวเลข "ทำติดกัน" จะนับต่อ</li></ol>
+    <button class="btn sec" id="starter" style="width:100%">ใส่รูทีนตั้งต้น: ลงคลิป จ พ ศ · ถ่ายเสาร์ · ตัดต่ออาทิตย์ · ซ้อม Blender</button></div>`;return}
+  const bk=backupAge()>=7&&Object.keys(T).length>=5?`<div class="note">${ic('down')}<span>${C.lastBackup?'ไม่ได้สำรองมา <b class="num">'+backupAge()+'</b> วัน':'ยังไม่เคยสำรองข้อมูล'}</span><button class="btn sm sec" data-goto="Sub">สำรอง</button></div>`:'';
+  $('#home').innerHTML=bk
+    +sec('เลยกำหนด',late.map(row).join(''),late.length,'late')
+    +sec('ส่งวันนี้–พรุ่งนี้',now.map(row).join(''),now.length)
+    +sec('รูทีนวันนี้',rts.map(r=>rRow(r,t)).join(''),rts.length)
+    +sec('ภายใน 7 วัน',wk.map(row).join(''),wk.length)
+    +sec('ไกลกว่านั้น',far.map(row).join(''),far.length)
+    +sec('ยังไม่รู้วันส่ง',none.map(row).join(''),none.length)
+    +sec('เสร็จล่าสุด',done.map(row).join(''),done.length)
+    ||'<p class="empty">ไม่มีงานในหมวดนี้</p>';
+}
+function wStart(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7+wOff*7);return ds(d)}
+function renderWeek(){
+  const s=wStart(),t=TODAY();$('#wLbl').textContent=nice(s)+' – '+nice(add(s,6));
+  let h='';for(let i=0;i<7;i++){const d=add(s,i),wd=pd(d).getDay();
+    const L=Object.values(T).filter(x=>x.date===d).sort((a,b)=>a.done-b.done||byDue(a,b));
+    const R=C.routines.filter(r=>rOn(r,d));
+    const name=DOWF[wd]+' '+pd(d).getDate();
+    h+=`<div class="day"><h3><span>${d===t?'<span class="hl">'+name+'</span>':name}</span><small class="num">${L.length+R.length?L.filter(x=>x.done).length+R.filter(r=>rDone(r,d)).length+'/'+(L.length+R.length):'ว่าง'}</small></h3>
+     ${L.map(x=>`<button class="mini${x.done?' done':''}" data-edit="${x.id}"><i class="dot ${x.grp}"></i>${x.grp==='sch'?esc(x.sub)+' · ':''}${esc(x.title)}${x.photos&&x.photos.length?ic('cam','s'):''}</button>`).join('')}
+     ${R.map(r=>`<button class="mini${rDone(r,d)?' done':''}" data-rd="${r.id}" data-day="${d}"><i class="dot rt"></i>${esc(r.title)}</button>`).join('')}</div>`}
+  $('#week').innerHTML=h;
+}
+function renderRout(){
+  $('#rout').innerHTML=C.routines.map(r=>`<div class="card"><h3><span>${esc(r.title)}</span><button class="btn sm sec" data-redit="${r.id}">แก้</button></h3>
+   <p class="meta"><i class="dot rt"></i>${r.days.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>DOW[d]).join(' ')} · ${r.grp==='sch'?'โรงเรียน':(CATS[r.cat]||'')}${r.until?' · ถึง '+nice(r.until):''}</p></div>`).join('')||'<p class="empty">ยังไม่มีรูทีน</p>';
+}
+function renderSub(){
+  $('#subs').innerHTML=C.subjects.map((n,i)=>{const L=open().filter(t=>t.grp==='sch'&&t.sub===n).sort(byDue),dn=Object.values(T).filter(t=>t.grp==='sch'&&t.sub===n&&t.done).length;
+   return `<div class="card"><h3><span>${esc(n)}</span>${L.length?'':`<button class="btn sm del" data-subdel="${i}">ลบ</button>`}</h3><p class="meta num">ค้าง ${L.length} · เสร็จ ${dn}</p>
+   ${L.length?`<ul>${L.map(t=>`<li><span>${esc(t.title)}</span>${dueTag(t)}</li>`).join('')}</ul>`:''}</div>`}).join('');
+  $('#bkInfo').textContent=C.lastBackup?'สำรองล่าสุด '+nice(C.lastBackup)+(backupAge()?' · '+backupAge()+' วันก่อน':' · วันนี้'):'ยังไม่เคยสำรอง';
+}
+function render(){renderHero();renderHome();renderWeek();renderRout();renderSub()}
+
+// ---------- ฟอร์มงาน ----------
+let E=null;
+const sheet=$('#sheet'),panel=$('#panel');
+function closeSheet(){if(E&&E.added)E.added.forEach(p=>phDel(p.pid).catch(()=>{}));E=null;sheet.hidden=true}
+const optsHtml=(obj,cur,key)=>Object.entries(obj).map(([k,v])=>`<button type="button" class="opt${k===cur?' on':''}" data-${key}="${k}">${v}</button>`).join('');
+function openTask(id){
+  const t=id?JSON.parse(JSON.stringify(T[id])):{grp:filt==='ch'?'ch':'sch',title:'',sub:C.subjects[0],type:'hw',cat:'yt',date:add(TODAY(),1),note:'',photos:[],star:false};
+  E=Object.assign({id},t,{photos:t.photos||[],added:[],removed:[],busy:0});drawTask();sheet.hidden=false;
+}
+function drawTask(){
+  const t=E,dq={0:'วันนี้',1:'พรุ่งนี้',2:'มะรืน',7:'อาทิตย์หน้า'};
+  panel.innerHTML=`<h2>${t.id?'แก้งาน':'งานใหม่'}</h2>
+   <div class="seg2"><button type="button" class="${t.grp==='sch'?'on':''}" data-g="sch"><i class="dot sch"></i>งานโรงเรียน</button><button type="button" class="${t.grp==='ch'?'on':''}" data-g="ch"><i class="dot ch"></i>งานช่อง</button></div>
+   <p class="lbl">งานอะไร</p><input type="text" id="fTitle" value="${esc(t.title)}" placeholder="${t.grp==='sch'?'แบบฝึกหัด 3.2 ข้อ 1–10':'ถ่าย EP2'}">
+   ${t.grp==='sch'?`<p class="lbl">วิชา</p><select id="fSub">${C.subjects.map(n=>`<option${n===t.sub?' selected':''}>${esc(n)}</option>`).join('')}</select>
+     <p class="lbl">ประเภท</p><div class="opts">${optsHtml(TYPES,t.type,'ty')}</div>`
+    :`<p class="lbl">หมวด</p><div class="opts">${optsHtml(CATS,t.cat,'ca')}</div>`}
+   <p class="lbl">${t.grp==='sch'?'วันส่ง':'ทำวันไหน'}</p>
+   <div class="opts">${Object.entries(dq).map(([n,v])=>`<button type="button" class="opt${t.date===add(TODAY(),+n)?' on':''}" data-dq="${n}">${v}</button>`).join('')}<button type="button" class="opt${!t.date?' on':''}" data-dq="">ไม่รู้วัน</button></div>
+   <input type="date" id="fDate" value="${t.date||''}" style="margin-top:8px">
+   <p class="lbl">รูป กระดาน ใบงาน หน้าหนังสือ</p>
+   ${t.photos.length?`<div class="photos">${t.photos.map((p,i)=>`<div class="ph">${p.pending?'<div class="up">กำลังบันทึก</div>':`<img src="${phSrc(p)}" alt=""><button type="button" class="open" data-view="${i}" aria-label="ดูรูป"></button>`}<button type="button" class="x" data-rmph="${i}" aria-label="ลบรูป">${ic('x','s')}</button></div>`).join('')}</div>`:''}
+   <div class="addph"><label>${ic('cam')}ถ่ายรูป<input type="file" accept="image/*" capture="environment" id="fCam"></label><label>${ic('img')}เลือกรูป<input type="file" accept="image/*" multiple id="fPick"></label></div>
+   <p class="lbl">โน้ต</p><textarea id="fNote" placeholder="ส่งที่ไหน หน้าไหน ครูคนไหน">${esc(t.note)}</textarea>
+   <label class="toggle"><input type="checkbox" id="fStar"${t.star||t.type==='exam'?' checked':''}>งานสำคัญ นับถอยหลังที่หน้าคืนนี้</label>
+   <div class="acts"><button type="button" class="btn sec" data-act="cancel">ยกเลิก</button><button type="button" class="btn" data-act="save" ${t.busy?'disabled':''}>${t.busy?'รอรูป':'บันทึก'}</button></div>
+   ${t.id?`<div class="acts"><button type="button" class="btn sec" data-act="toggle">${T[t.id]&&T[t.id].done?'ยังไม่เสร็จ':ic('check')+'ทำเสร็จแล้ว'}</button><button type="button" class="btn del" data-act="del">${ic('trash')}ลบงาน</button></div>`:''}`;
+}
+function grab(){if(!E)return;const g=id=>panel.querySelector(id);
+  if(g('#fTitle'))E.title=g('#fTitle').value;if(g('#fSub'))E.sub=g('#fSub').value;
+  if(g('#fDate'))E.date=g('#fDate').value;if(g('#fNote'))E.note=g('#fNote').value;if(g('#fStar'))E.star=g('#fStar').checked}
+async function shrink(file,max){
+  const u=URL.createObjectURL(file);try{const img=new Image();img.src=u;await img.decode();
+  let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.8))}finally{URL.revokeObjectURL(u)}}
+async function addPhotos(files){
+  grab();
+  for(const f of files){
+    if(!E)return;const slot={pending:1};E.photos.push(slot);E.busy++;drawTask();
+    try{const b=await shrink(f,1600);const pid=nid('p');await phSet(pid,b);URLS[pid]=URL.createObjectURL(b);slot.pid=pid;delete slot.pending;E&&E.added.push(slot)}
+    catch(e){if(E)E.photos=E.photos.filter(p=>p!==slot);toast('บันทึกรูปไม่สำเร็จ ลองใหม่')}
+    if(E){E.busy--;grab();drawTask()}
+  }
+}
+function saveTask(){
+  grab();const t=E;if(!t.title.trim()){toast('พิมพ์ชื่องานก่อน');panel.querySelector('#fTitle').focus();return false}
+  if(t.busy)return false;
+  const old=t.id?T[t.id]:null;
+  const out={id:t.id||nid('t'),grp:t.grp,title:t.title.trim(),date:t.date||'',note:t.note.trim(),star:!!t.star,
+    photos:t.photos.filter(p=>p.pid).map(p=>({pid:p.pid})),done:old?!!old.done:false,created:old?old.created:new Date().toISOString()};
+  if(old&&old.doneAt)out.doneAt=old.doneAt;
+  if(t.grp==='sch'){out.sub=t.sub;out.type=t.type}else out.cat=t.cat;
+  t.removed.forEach(p=>phDel(p.pid).catch(()=>{}));
+  E.added=[];putTask(out);closeSheet();toast(old?'แก้แล้ว':'เพิ่มแล้ว');return true
+}
+function toggleTask(id){const t=JSON.parse(JSON.stringify(T[id]));t.done=!t.done;if(t.done)t.doneAt=TODAY();else delete t.doneAt;putTask(t);
+  if(t.done){const k=open().filter(x=>x.date&&diff(x.date)<=1).length;toast(k?'เสร็จไปอีกงาน เหลืองานด่วน '+k:'งานด่วนหมดแล้ว')}}
+function delTask(id){(T[id].photos||[]).forEach(p=>phDel(p.pid).catch(()=>{}));rmTask(id);E=null;sheet.hidden=true;toast('ลบแล้ว')}
+
+// ---------- รูทีน ----------
+let R=null;
+function openRout(id){const r=id?JSON.parse(JSON.stringify(C.routines.find(x=>x.id===id))):{title:'',grp:'ch',cat:'yt',days:[1,3,5],until:''};R=Object.assign({id},r);drawRout();sheet.hidden=false}
+function drawRout(){const r=R;
+  panel.innerHTML=`<h2>${r.id?'แก้รูทีน':'รูทีนใหม่'}</h2>
+   <p class="lbl" style="margin-top:0">ทำอะไร</p><input type="text" id="rTitle" value="${esc(r.title)}" placeholder="ลงคลิป · ซ้อม Blender 30 นาที · ทวนศัพท์">
+   <p class="lbl">เป็นงานของ</p><div class="seg2"><button type="button" class="${r.grp==='sch'?'on':''}" data-rg="sch"><i class="dot sch"></i>โรงเรียน</button><button type="button" class="${r.grp==='ch'?'on':''}" data-rg="ch"><i class="dot ch"></i>งานช่อง</button></div>
+   ${r.grp==='ch'?`<p class="lbl">หมวด</p><div class="opts">${optsHtml(CATS,r.cat,'rc')}</div>`:''}
+   <p class="lbl">ทำวันไหนบ้าง</p><div class="days">${[1,2,3,4,5,6,0].map(d=>`<button type="button" class="${r.days.includes(d)?'on':''}" data-rday="${d}">${DOW[d]}</button>`).join('')}</div>
+   <p class="lbl">ทำถึงวันที่ เว้นว่างถ้าทำไปเรื่อยๆ</p><input type="date" id="rUntil" value="${r.until||''}">
+   <div class="acts"><button type="button" class="btn sec" data-act="cancel">ยกเลิก</button><button type="button" class="btn" data-act="rsave">บันทึก</button></div>
+   ${r.id?`<div class="acts one"><button type="button" class="btn del" data-act="rdel">${ic('trash')}ลบรูทีน</button></div>`:''}`}
+function grabR(){const g=id=>panel.querySelector(id);if(g('#rTitle'))R.title=g('#rTitle').value;if(g('#rUntil'))R.until=g('#rUntil').value}
+function saveRout(){grabR();if(!R.title.trim()){toast('พิมพ์ชื่อรูทีนก่อน');return false}if(!R.days.length){toast('เลือกอย่างน้อย 1 วัน');return false}
+  const o={id:R.id||nid('r'),title:R.title.trim(),grp:R.grp,cat:R.cat||'yt',days:R.days,until:R.until||'',from:R.from||TODAY()};
+  const i=C.routines.findIndex(x=>x.id===o.id);if(i>=0)C.routines[i]=o;else C.routines.push(o);R=null;sheet.hidden=true;putCfg();toast('บันทึกรูทีนแล้ว');return true}
+function toggleR(id,d){const a=(C.rdone[d]||[]).slice(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);C.rdone[d]=a;
+  const lim=add(TODAY(),-60);Object.keys(C.rdone).forEach(k=>{if(k<lim||!C.rdone[k].length)delete C.rdone[k]});putCfg()}
+function starter(){const t=TODAY();
+  [['ลงคลิป',[1,3,5],'yt',''],['ถ่ายคลิป EP ใหม่ + ทำซับ',[6],'yt',''],['ตัดต่อ ทำปก อัปเดตยอดเงิน',[0],'yt',''],['ซ้อม Blender หลัง 20:00',[0,1,2,3,4,5,6],'bl','2026-12-12']]
+   .forEach(([title,days,cat,until])=>{if(until&&until<t)return;C.routines.push({id:nid('r'),title,grp:'ch',cat,days,until,from:t})});
+  if('2026-12-13'>=t){const x={id:nid('t'),grp:'ch',cat:'bl',title:'แข่ง Blender โมเดลสด 2 ชม.',date:'2026-12-13',note:'ห้ามเรนเดอร์ ห้าม AI ห้ามเน็ต',star:true,photos:[],done:false,created:new Date().toISOString()};T[x.id]=x}
+  putCfg();toast('ใส่รูทีนแล้ว แก้ได้ที่แท็บรูทีน')}
+
+// ---------- สำรอง / กู้คืน ----------
+const b2d=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+async function doBackup(){
+  const btn=$('#bkBtn');btn.disabled=true;
+  try{
+    const ph={};const keys=await tx('ph','readonly',s=>s.getAllKeys());
+    for(const k of keys){const b=await tx('ph','readonly',s=>s.get(k));if(b)ph[k]=await b2d(b)}
+    C.lastBackup=TODAY();
+    const txt=JSON.stringify({app:'tamngan',v:1,at:new Date().toISOString(),T,C,ph});
+    const name='tamngan-backup-'+TODAY()+'.txt';
+    const file=new File([txt],name,{type:'text/plain'});
+    let shared=false;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'สำรองข้อมูลตามงาน'});shared=true}catch(e){if(e&&e.name==='AbortError'){toast('ยกเลิกแล้ว');return}}}
+    if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('บันทึกไฟล์ไว้ในโฟลเดอร์ Download แล้ว')}
+    else toast('ส่งไฟล์สำรองแล้ว');
+    putCfg();
+  }catch(e){toast('สำรองไม่สำเร็จ')}finally{btn.disabled=false}
+}
+let pending=null;
+async function readBackup(f){
+  try{const d=JSON.parse(await f.text());if(d.app!=='tamngan'||!d.T)throw 0;pending=d;
+    $('#rsInfo').innerHTML=`ไฟล์นี้มี <b class="num">${Object.keys(d.T).length}</b> งาน <b class="num">${Object.keys(d.ph||{}).length}</b> รูป สำรองเมื่อ ${esc((d.at||'').slice(0,10))} ข้อมูลในมือถือตอนนี้จะถูกแทนที่ทั้งหมด<br><button class="btn del" id="rsGo" style="margin-top:8px;width:100%">แทนที่ด้วยไฟล์นี้</button>`}
+  catch(e){$('#rsInfo').textContent='ไฟล์นี้ไม่ใช่ไฟล์สำรองของแอปตามงาน'}
+}
+async function doRestore(){
+  const d=pending;if(!d)return;
+  try{Object.keys(URLS).forEach(k=>{URL.revokeObjectURL(URLS[k]);delete URLS[k]});
+    await tx('ph','readwrite',s=>s.clear());
+    for(const [k,v] of Object.entries(d.ph||{})){const b=await (await fetch(v)).blob();await phSet(k,b);URLS[k]=URL.createObjectURL(b)}
+    T=d.T;applyCfg(d.C);persist();render();pending=null;$('#rsInfo').textContent='กู้คืนเรียบร้อย';toast('กู้คืนข้อมูลแล้ว')}
+  catch(e){toast('กู้คืนไม่สำเร็จ')}
+}
+
+// ---------- ดูรูปเต็มจอ ----------
+let VP=[],vi=0;
+function showV(){$('#vImg').src=VP[vi]||'';$('#vNum').textContent=(vi+1)+' / '+VP.length}
+function openV(list,i){if(!list.length)return;VP=list;vi=i;showV();$('#viewer').hidden=false;history.pushState({v:1},'')}
+$('#vPrev').onclick=()=>{vi=(vi-1+VP.length)%VP.length;showV()};
+$('#vNext').onclick=()=>{vi=(vi+1)%VP.length;showV()};
+$('#vClose').onclick=()=>history.back();
+// ปุ่มย้อนกลับของ Android ปิดรูปหรือฟอร์มก่อน แทนที่จะออกจากแอป
+addEventListener('popstate',()=>{if(!$('#viewer').hidden){$('#viewer').hidden=true;return}if(!sheet.hidden){if(E)closeSheet();R=null;sheet.hidden=true}});
+new MutationObserver(()=>{if(!sheet.hidden&&!(history.state&&history.state.s))history.pushState({s:1},'')}).observe(sheet,{attributes:true,attributeFilter:['hidden']});
+
+// ---------- ปุ่มต่างๆ ----------
+let armT=null;
+function arm(btn,fn){if(btn.classList.contains('arm')){clearTimeout(armT);fn();return}btn.classList.add('arm');const o=btn.innerHTML;btn.textContent='แตะอีกครั้งเพื่อยืนยัน';armT=setTimeout(()=>{btn.classList.remove('arm');btn.innerHTML=o},3000)}
+function goView(v){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));['Home','Week','Rout','Sub'].forEach(k=>$('#v'+k).hidden=k!==v);$('#fab').hidden=v==='Rout'||v==='Sub';scrollTo(0,0)}
+function hideSheet(){sheet.hidden=true;if(history.state&&history.state.s)history.back()}
+document.addEventListener('click',e=>{
+  const im=e.target.closest('[data-thumb]');if(im){openV((T[im.dataset.thumb].photos||[]).map(phSrc).filter(Boolean),0);return}
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.closest('nav')&&d.v){goView(d.v);return}
+  if(d.goto){goView(d.goto);return}
+  if(d.f){filt=d.f;renderHome();return}
+  if(d.w!==undefined){wOff=d.w==='0'?0:wOff+(+d.w);renderWeek();return}
+  if(d.done){toggleTask(d.done);return}
+  if(d.rd){toggleR(d.rd,d.day);return}
+  if(d.edit){openTask(d.edit);return}
+  if(d.redit){openRout(d.redit);return}
+  if(d.subdel!==undefined){arm(b,()=>{C.subjects.splice(+d.subdel,1);putCfg()});return}
+  if(b.id==='starter'){starter();return}
+  if(b.id==='bkBtn'){doBackup();return}
+  if(b.id==='rsGo'){arm(b,doRestore);return}
+  if(E){grab();
+    if(d.g){E.grp=d.g;drawTask();return}
+    if(d.ty){E.type=d.ty;if(d.ty==='exam')E.star=true;drawTask();return}
+    if(d.ca){E.cat=d.ca;drawTask();return}
+    if(d.dq!==undefined){E.date=d.dq===''?'':add(TODAY(),+d.dq);drawTask();return}
+    if(d.rmph!==undefined){const p=E.photos.splice(+d.rmph,1)[0];if(p&&p.pid){const ai=E.added.indexOf(p);if(ai>=0){E.added.splice(ai,1);phDel(p.pid).catch(()=>{})}else E.removed.push(p)}drawTask();return}
+    if(d.view!==undefined){openV(E.photos.filter(p=>p.pid).map(phSrc),+d.view);return}
+    if(d.act==='save'){if(saveTask())hideSheet();return}
+    if(d.act==='cancel'){closeSheet();hideSheet();return}
+    if(d.act==='toggle'){const id=E.id;E.added=[];E=null;hideSheet();toggleTask(id);return}
+    if(d.act==='del'){arm(b,()=>{delTask(E.id);hideSheet()});return}
+  }
+  if(R){grabR();
+    if(d.rg){R.grp=d.rg;drawRout();return}
+    if(d.rc){R.cat=d.rc;drawRout();return}
+    if(d.rday!==undefined){const n=+d.rday,i=R.days.indexOf(n);if(i>=0)R.days.splice(i,1);else R.days.push(n);drawRout();return}
+    if(d.act==='rsave'){if(saveRout())hideSheet();return}
+    if(d.act==='cancel'){R=null;hideSheet();return}
+    if(d.act==='rdel'){arm(b,()=>{C.routines=C.routines.filter(x=>x.id!==R.id);R=null;hideSheet();putCfg();toast('ลบรูทีนแล้ว')});return}
+  }
+});
+panel.addEventListener('change',e=>{if(e.target.id==='fCam'||e.target.id==='fPick'){const f=[...e.target.files];e.target.value='';if(f.length)addPhotos(f)}});
+sheet.addEventListener('click',e=>{if(e.target===sheet){if(E)closeSheet();R=null;hideSheet()}});
+$('#fab').onclick=()=>openTask(null);
+$('#addR').onclick=()=>openRout(null);
+$('#subAdd').onclick=()=>{const v=$('#subIn').value.trim();if(!v||C.subjects.includes(v))return;C.subjects.splice(Math.max(0,C.subjects.indexOf('อื่นๆ')),0,v);$('#subIn').value='';putCfg();toast('เพิ่มวิชา '+v)};
+$('#subIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#subAdd').click()});
+$('#rsFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)readBackup(f)});
+
+// ---------- เริ่มต้น ----------
+function net(){$('#net').textContent=navigator.onLine?'':'ออฟไลน์ ใช้ได้ปกติ'}
+addEventListener('online',net);addEventListener('offline',net);net();
+render();
+(async()=>{
+  try{
+    const [t,c,keys]=await Promise.all([kvGet('T'),kvGet('C'),tx('ph','readonly',s=>s.getAllKeys())]);
+    if(t)T=t;applyCfg(c);
+    for(const k of keys||[]){const b=await tx('ph','readonly',s=>s.get(k));if(b)URLS[k]=URL.createObjectURL(b)}
+  }catch(e){toast('เปิดที่เก็บข้อมูลไม่ได้')}
+  render();
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let last=TODAY();setInterval(()=>{if(TODAY()!==last){last=TODAY();render()}},60000);
+}
+</script>
+</body></html>
